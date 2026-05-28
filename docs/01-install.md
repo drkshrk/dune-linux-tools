@@ -59,8 +59,8 @@ Funcom's `battlegroup.sh update-from-downloads` calls `ctr -n k8s.io images impo
 ```bash
 sudo bash -c 'cat > /etc/tmpfiles.d/k3s-containerd-symlink.conf' << 'EOF'
 L+ /run/containerd - - - - /run/k3s/containerd
-# Note: Above updated based on my install experience.
 EOF
+# Note: Above updated based on my install experience.
 sudo systemd-tmpfiles --create /etc/tmpfiles.d/k3s-containerd-symlink.conf
 sudo ls -la /run/containerd
 # Expect: /run/containerd -> /run/k3s/containerd
