@@ -24,7 +24,7 @@ sudo chmod 440 /etc/sudoers.d/dune
 ## Step 2 - Install steamcmd
 
 The bootstrap downloads the server payload via Steam's anonymous CDN. You need `steamcmd` on the host.
-
+***Todo: Add comment about linking default apk install to path***
 ```bash
 sudo dpkg --add-architecture i386
 sudo apt update
@@ -58,7 +58,8 @@ Funcom's `battlegroup.sh update-from-downloads` calls `ctr -n k8s.io images impo
 
 ```bash
 sudo bash -c 'cat > /etc/tmpfiles.d/k3s-containerd-symlink.conf' << 'EOF'
-L /run/containerd /run/k3s/containerd
+L+ /run/containerd - - - - /run/k3s/containerd
+# Note: Above updated based on my install experience.
 EOF
 sudo systemd-tmpfiles --create /etc/tmpfiles.d/k3s-containerd-symlink.conf
 sudo ls -la /run/containerd
